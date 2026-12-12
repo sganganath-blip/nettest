@@ -39,7 +39,7 @@ button{cursor:pointer;background:#1c2733}.go{border-color:var(--g);color:var(--g
 <div class="stats">
 <div class="stat"><small>PING ms</small><b id="vPing" style="color:var(--o)">38</b></div>
 <div class="stat"><small>JITTER ms</small><b id="vJit">9</b></div>
-<div class="stat"><small>LOSS %</small><b id="vLoss">2</b></div></div>
+<div class="stat"><small>SUCCESS %</small><b id="vLoss">98</b></div></div>
 <div class="gauge"><i id="gMe" style="width:38%;background:var(--o)"></i><i style="width:15%;background:var(--g);height:8px;top:auto"></i></div>
 <div class="tag"><span class="ex" id="exTag">EXAMPLE</span> orange = you · green = our baseline for TDC (15 ms, 2 probes)</div>
 
@@ -184,10 +184,10 @@ same=aps.filter(a=>c&&(is24?Math.abs(a.ch-c)<=4:a.ch==c)&&a.sig>=30);
 const by={};aps.forEach(a=>{by[a.ch]=(by[a.ch]||0)+1});window.CH=by;window.MYCH=c;window.APS=aps;if(document.getElementById('side'))side();
 o.innerHTML='<b>Wi-Fi neighbours seen:</b> '+aps.length+' access points<br>'+(c?'On or overlapping your channel ('+c+'): '+same.length+' with signal 30% or more'+(same.length>2?' <span style="color:var(--o)">(crowded: may add jitter or drops)</span>':' (few)'):'Paste your own Wi-Fi details above to compare with your channel.')+'<br>Access points per channel: '+Object.keys(by).sort((a,b)=>a-b).map(k=>k+':'+by[k]).join(' · ')+'<br><span class="gr">A scan at one moment. Interference can also come from microwaves, Bluetooth and walls, which this cannot see. 30% and "more than 2" are my rule of thumb.</span>'}
 const SV={};
-function sv(k,o2){if(!window.LAST){document.getElementById('cmp').textContent='Run a router test first.';return}SV[k]=LAST;const a=SV[k],b=SV[o2],r=x=>x?x.med.toFixed(0)+' ms · jitter '+x.jit.toFixed(0)+' ms · failed '+x.f+'/'+x.N+(x.load?' (under load)':''):'not saved yet';
+function sv(k,o2){if(!window.LAST){document.getElementById('cmp').textContent='Run a router test first.';return}SV[k]=LAST;const a=SV[k],b=SV[o2],r=x=>x?x.med.toFixed(0)+' ms · jitter '+x.jit.toFixed(0)+' ms · success '+Math.round((x.N-x.f)/x.N*100)+'%'+(x.load?' (under load)':''):'not saved yet';
 const cab=k=='Cable'||o2=='Cable',w=cab?(k=='Cable'?b:a):(k=='Old router'?a:b),c=cab?(k=='Cable'?a:b):(k=='Old router'?b:a),n1=cab?'Wi-Fi':'Old router',n2=cab?'Cable':'New router';
 let m='<b>'+n1+':</b> '+r(w)+'<br><b>'+n2+':</b> '+r(c);
-if(w&&c){const d=w.med-c.med,dj=w.jit-c.jit;m+='<br><b>Change with '+n2.toLowerCase()+':</b> median '+(d>0?'-':'+')+Math.abs(d).toFixed(0)+' ms, jitter '+(dj>0?'-':'+')+Math.abs(dj).toFixed(0)+' ms, failed '+w.f+' → '+c.f+'<br><span class="gr">Your own two tests at two moments, to your router only, not to the game. Differences of a few ms are normal noise. Run each more than once. Under-load tests show more difference than idle ones for a router.</span>'}
+if(w&&c){const d=w.med-c.med,dj=w.jit-c.jit;m+='<br><b>Change with '+n2.toLowerCase()+':</b> median '+(d>0?'-':'+')+Math.abs(d).toFixed(0)+' ms, jitter '+(dj>0?'-':'+')+Math.abs(dj).toFixed(0)+' ms, success '+Math.round((w.N-w.f)/w.N*100)+'% → '+Math.round((c.N-c.f)/c.N*100)+'%<br><span class="gr">Your own two tests at two moments, to your router only, not to the game. Differences of a few ms are normal noise. Run each more than once. Under-load tests show more difference than idle ones for a router.</span>'}
 document.getElementById('cmp').innerHTML=m}
 const ICO={Router:'<rect x="4" y="22" width="40" height="14" rx="3"/><path d="M12 22V10M36 22V10M16 29h.1M22 29h.1"/>',AP:'<circle cx="24" cy="30" r="5"/><path d="M12 22a17 17 0 0 1 24 0M16 26a11 11 0 0 1 16 0M24 40v4"/>',Printer:'<rect x="10" y="6" width="28" height="12"/><rect x="4" y="18" width="40" height="16" rx="3"/><rect x="12" y="28" width="24" height="14"/>',Computer:'<rect x="6" y="8" width="36" height="24" rx="2"/><path d="M2 40h44M18 32v8M30 32v8"/>',Phone:'<rect x="14" y="4" width="20" height="40" rx="4"/><path d="M22 38h4"/>',TV:'<rect x="4" y="8" width="40" height="26" rx="2"/><path d="M16 42h16M24 34v8"/>',NAS:'<rect x="8" y="6" width="32" height="36" rx="3"/><path d="M14 16h20M14 26h20M14 36h6"/>',Camera:'<rect x="4" y="14" width="30" height="20" rx="3"/><path d="M34 20l10-6v20l-10-6z"/>',Other:'<rect x="8" y="8" width="32" height="32" rx="6"/><path d="M20 20a4 4 0 1 1 6 3c-2 1-2 2-2 4M24 33h.1"/>'};
 function icoSvg(t){return '<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#9fb3c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(ICO[t]||ICO.Other)+'</svg>'}
@@ -222,7 +222,7 @@ const [ip4,info]=await Promise.all([j('https://api4.ipify.org?format=json'),j('h
 const t=[];let f=0;const N=20;
 for(let i=0;i<N;i++){const s=performance.now();try{await fetch('https://api4.ipify.org/?x='+i+Date.now(),{cache:'no-store',mode:'no-cors'});t.push(performance.now()-s)}catch(e){f++}}
 const jit=t.length>1?t.slice(1).reduce((a,v,i)=>a+Math.abs(v-t[i]),0)/(t.length-1):0;t.sort((a,b)=>a-b);const min=t[0]||0;
-vPing.textContent=Math.round(min);vJit.textContent=Math.round(jit);vLoss.textContent=Math.round(f/N*100);gMe.style.width=Math.min(100,min)+'%';setBox(3,Math.round(min)+' ms to internet',col(min,25,60));setBox(5,f?Math.round(f/N*100)+'% failed':'0% failed',f?'var(--o)':'var(--g)');
+vPing.textContent=Math.round(min);vJit.textContent=Math.round(jit);vLoss.textContent=Math.round((N-f)/N*100);gMe.style.width=Math.min(100,min)+'%';setBox(3,Math.round(min)+' ms to internet',col(min,25,60));setBox(5,Math.round((N-f)/N*100)+'% success',f?'var(--o)':'var(--g)');
 exTag.textContent='REAL';exTag.style.background='#143226';exTag.style.color='#4ecb8d';
 st.textContent=' '+(info?info.org+', '+info.city:'')+' · browser timing to a test server, not to the game';b.disabled=false}
 </script>
