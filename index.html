@@ -203,7 +203,7 @@ function pcUse(){const s=document.getElementById('pcin').value,m=k=>{const r=s.m
 const SVCH={'YouTube':'www.youtube.com','Netflix':'www.netflix.com','Disney+':'www.disneyplus.com','Spotify':'open.spotify.com','Google':'www.google.com','Microsoft 365':'www.microsoft.com','ChatGPT':'chatgpt.com','Twitch':'www.twitch.tv','Video calls (Teams / Zoom)':'zoom.us'};
 function svcHost(){const my=((document.getElementById('mypage')||{}).value||'').trim().replace(/^https?:\/\//,'').split('/')[0],s=document.getElementById('svc').value;return my||SVCH[s]||'www.cloudflare.com'}
 function svcSet(){const h=svcHost(),s=document.getElementById('svc').value;B[5][1]=(document.getElementById('mypage').value.trim()?'My page: ':s+': ')+h;map()}
-async function djTest(b){const my=svcHost(),tgt='https://'+my+'/',lab=my;b.textContent='testing '+lab+'… (20 requests)';const t=[];let f=0;for(let i=0;i<20;i++){const s=performance.now(),ac=new AbortController(),to=setTimeout(()=>ac.abort(),2000);try{await fetch(tgt+(my?'?':'')+'x='+i+Date.now(),{cache:'no-store',mode:'no-cors',signal:ac.signal});t.push(performance.now()-s)}catch(e){f++}clearTimeout(to)}
+async function djTest(b){const my=svcHost(),tgt='https://'+my+'/',lab=my;B[5][1]='Testing: '+my;map();b.textContent='testing '+lab+'… (20 requests)';const t=[];let f=0;for(let i=0;i<20;i++){const s=performance.now(),ac=new AbortController(),to=setTimeout(()=>ac.abort(),2000);try{await fetch(tgt+(my?'?':'')+'x='+i+Date.now(),{cache:'no-store',mode:'no-cors',signal:ac.signal});t.push(performance.now()-s)}catch(e){f++}clearTimeout(to)}
 const X=window.DJ=window.DJ||{};X.jit=+jit(t).toFixed(1);X.loss=+(f/20*100).toFixed(1);X.ex=0;X.src='measured now: browser to '+lab+', 20 requests';side()}
 async function rt(load){const o=document.getElementById('rtr'),g=document.getElementById('gw').value.trim(),t=[];let f=0;const N=30;o.textContent='testing '+N+' requests...';
 let stop=0,ld;if(load){ld=(async()=>{while(!stop){try{await fetch('https://speed.cloudflare.com/__down?bytes=5000000&x='+Date.now(),{cache:'no-store',mode:'no-cors'})}catch(e){await new Promise(r=>setTimeout(r,200))}}})()}
@@ -211,8 +211,7 @@ for(let i=0;i<N;i++){const s=performance.now(),ac=new AbortController(),to=setTi
 stop=1;const jt=jit(t);window.LAST=t.length?{med:[...t].sort((a,b)=>a-b)[t.length>>1],jit:jt,f,N,load:!!load}:null;t.sort((a,b)=>a-b);const n=t.length,med=n?t[n>>1]:0,jit_=jt;
 if(n){const k=load?'load ':'';setBox(2,k+med.toFixed(0)+' ms',col(med,10,30));setBox(1,'to router '+(f?f+'/'+N+' failed':'ok'),f?'var(--o)':'var(--g)');window.RT=window.RT||{};RT[load?'load':'idle']=med;if(RT.idle&&RT.load)setBox(2,'idle '+RT.idle.toFixed(0)+' / load '+RT.load.toFixed(0)+' ms',col(RT.load-RT.idle,10,40))}else setBox(2,'no result','#888');
 o.innerHTML=n?`<b>${load?'Under load':'Idle'}:</b> min ${t[0].toFixed(0)} ms · median ${med.toFixed(0)} ms · jitter ${jit_.toFixed(0)} ms · failed ${f}/${N}<br><span class="gr">HTTP timing to ${g}, not ICMP ping. A failed request may be a closed web port, not packet loss. Rough indication.</span>`:`No answer from ${g} on HTTP. That is "no result", not a fault. Use <code>ping ${g} -n 50</code> instead.`}
-map();
-const S=["Test","Cable","Test","Router","Test","ISP","Done"];let c=1;
+svcSet();const S=["Test","Cable","Test","Router","Test","ISP","Done"];let c=1;
 function qr(){document.getElementById('line').innerHTML=S.map((s,i)=>`<span class="st ${i<c?'done':i==c?'cur':''}">${s}</span>${i<S.length-1?'<span class="ln"></span>':''}`).join('');
 document.getElementById('q').innerHTML=`<button class="go" onclick="c=Math.min(c+1,6);qr()">Next</button> <button onclick="c=6;qr()">I'm happy</button>`}
 qr();
