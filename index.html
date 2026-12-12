@@ -72,7 +72,7 @@ const B=[["1 Device",devGuess(),"#1a2740","var(--b)","Drivers, power saving off,
 let sel=-1;
 const R={};
 function col(ms,a,b){return ms<=a?'var(--g)':ms<=b?'var(--o)':'var(--r)'}
-const EX={ch:{1:7,6:5,11:2,13:1,36:6,48:3,64:2,100:5,140:2},my:64,src:'EXAMPLE: developer PC, 2026-12-11, 33 access points seen'};
+const EX={ch:{1:1,6:2,13:1,44:1},my:44,src:'EXAMPLE: developer PC, 2026-12-12 13:25, WifiB380, 5 access points seen'};
 function side(){let s=document.getElementById('side');if(!s){s=document.createElement('div');s.id='side';s.style.cssText='position:absolute;left:1010px;width:430px;background:#0f151c;border:1px solid #26313d;border-radius:8px;padding:12px';document.body.appendChild(s)}
 if(![1,2,3].includes(sel)){s.style.display='none';return}s.style.display='block';const e=document.getElementById('it'+sel);s.style.top=(e.getBoundingClientRect().top+scrollY)+'px';
 const OPT={1:[['c5','Channel crowding, 5 GHz'],['c24','Channel crowding, 2.4 GHz'],['dj','Drops and jitter'],['pc','Packet capture (optional)'],['wf','Change Wi-Fi channel/band?'],['wd','Change to wired?'],['sp','Speed: is it a limit?']],2:[['rr','Change the router?'],['rl','Router under load'],['lan','Devices on my network'],['dns','DNS speed check']],3:[['is','Change ISP?'],['ut','Change line type? (fibre / cable / 5G-LTE / Starlink)'],['it','Test other sites (line quality)'],['tr','Path to my destination']]}[sel].filter(o=>{const d=B[0][1];return d=='Computer'||(o[0]!='pc'&&(d=='Tablet'||o[0]!='wd'))}),cur=(document.getElementById('sv')||{}).value,v=OPT.some(o=>o[0]==cur)?cur:OPT[0][0],D=window.CH?{ch:window.CH,my:window.MYCH||0,src:'your paste'}:EX;
