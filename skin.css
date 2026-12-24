@@ -1,0 +1,35 @@
+/* MiraiTech shared look (light, one blue accent) - same as Mastfinder and Starlink */
+:root{--bg:#f4f6f9;--p:#fff;--l:#e1e6ee;--g:#15803d;--o:#b45309;--b:#1c4fd7;--v:#7c3aed;--r:#dc2626;--t:#172033;--m:#5d697e;--acc:#1c4fd7;--accs:#e9effd}
+html,body{background:var(--bg)!important;color:var(--t)!important}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;-webkit-font-smoothing:antialiased;max-width:960px;margin:0 auto!important;padding:0 14px 28px!important}
+h1{font-size:22px!important;letter-spacing:-.01em!important;font-weight:750}
+#allt{background:#fff!important;color:var(--t)!important;border-bottom:1px solid var(--l);height:52px;display:flex!important;align-items:center;margin:0 -14px 14px!important;padding:0 14px!important;font:700 15px system-ui,-apple-system,"Segoe UI",sans-serif!important}
+#allt a{color:var(--acc)!important;display:flex;align-items:center;gap:8px}
+select,button,input,textarea{font-family:inherit!important}
+select,button{background:#fff!important;color:var(--t)!important;border:1px solid #c9d2e3!important;border-radius:12px!important;min-height:42px;padding:8px 14px!important}
+button{font-weight:600}
+.go{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important;font-weight:700}
+.stat,.panel,.gauge{background:#fff!important;border-color:var(--l)!important;box-shadow:0 1px 2px rgba(23,32,51,.06),0 4px 14px rgba(23,32,51,.06);border-radius:14px!important}
+.gauge{height:14px}
+.stat b{color:var(--t)}
+.ex{background:#fef3c7!important;color:#92400e!important}
+.n{background:#fff!important;color:var(--t)!important;border-width:2px!important;border-radius:14px!important;box-shadow:0 1px 2px rgba(23,32,51,.06)}
+.n small{color:var(--m)!important}
+.n.sel{box-shadow:0 0 0 3px #1c4fd733!important}
+#det,#side{background:#fff!important;border:1px solid var(--l)!important;border-radius:14px!important}
+.st{background:#fff}
+.gr,.tag,.vs{color:var(--m)!important}
+code{background:var(--accs)!important;color:#0f3aa8!important;border-radius:6px;padding:1px 5px}
+a{color:var(--acc)}
+hr{border:0!important;border-top:1px solid var(--l)!important}
+/* inline dark colours set by the page script */
+[style*="#0b0f14"],[style*="#0f151c"]{background:#fff!important;color:var(--t)!important;border-color:#c9d2e3!important}
+[style*="color:#e6e6e6"]{color:var(--t)!important}
+[style*="border:1px solid #26313d"],[style*="border-color:#26313d"]{border-color:var(--l)!important}
+[style*="#12301f"]{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+[style*="#4a5a6c"]{background:#94a3b8!important}
+[style*="color:var(--g)"]{color:var(--g)!important}
+input,textarea{background:#fff;color:var(--t);border:1px solid #c9d2e3;border-radius:10px}
+@media(max-width:640px){.stats{gap:6px}.stat b{font-size:28px}}
+#side{position:static!important;left:auto!important;width:auto!important;margin:12px 0}
+#allt{box-sizing:border-box;padding-top:0!important;padding-bottom:0!important}#allt a{height:100%;line-height:1}
